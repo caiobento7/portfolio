@@ -133,12 +133,21 @@ export default async function CvPage({ params }: PageProps<"/[lang]/cv">) {
           </div>
         </CvSection>
 
-        <CvSection title={t.cv.languagesTitle}>
+        <CvSection title={t.cv.certificationsTitle}>
           <ul className="space-y-0.5 text-sm text-muted">
-            {t.languages.map((l) => (
-              <li key={l}>{l}</li>
+            {t.certifications.map((c) => (
+              <li key={c.issuer}>
+                <span className="font-medium text-fg">
+                  {c.issuer} ({c.year}):
+                </span>{" "}
+                {c.items.join(", ")}
+              </li>
             ))}
           </ul>
+        </CvSection>
+
+        <CvSection title={t.cv.languagesTitle}>
+          <p className="text-sm text-muted">{t.languages.join(" · ")}</p>
         </CvSection>
       </article>
     </div>

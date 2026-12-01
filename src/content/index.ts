@@ -94,6 +94,7 @@ type Content = {
     soon: string;
     carousel: { prev: string; next: string; hint: string; goTo: string };
     knowledge: string;
+    certifications: string;
     whatsappMsg: string;
     backToTop: string;
     theme: string;
@@ -117,6 +118,8 @@ type Content = {
   jobs: Job[];
   skills: { group: string; icon: string; desc: string; items: string[] }[];
   education: { course: string; school: string; period: string };
+  /** Cursos e certificados, agrupados por instituição. Aparecem no portfólio e no currículo. */
+  certifications: { issuer: string; year: string; items: string[] }[];
   languages: string[];
   cv: {
     title: string;
@@ -127,6 +130,7 @@ type Content = {
     experienceTitle: string;
     educationTitle: string;
     projectsTitle: string;
+    certificationsTitle: string;
     languagesTitle: string;
     print: string;
     back: string;
@@ -202,6 +206,7 @@ const pt: Content = {
     soon: "Repositório e demo em breve",
     carousel: { prev: "Projeto anterior", next: "Próximo projeto", hint: "Arraste para o lado para ver mais", goTo: "Ir para o projeto" },
     knowledge: "Conhecimentos",
+    certifications: "Cursos e certificados",
     whatsappMsg: "Olá, Caio! Vim do seu portfólio e gostaria de conversar.",
     backToTop: "Voltar ao topo",
     theme: "Mudar tema",
@@ -260,7 +265,27 @@ const pt: Content = {
       link: { href: "https://adaptedtech.com.br", label: "Ver site da Adapt" },
     },
     {
+      slug: "rastro",
+      cover: "ticket",
+      image: "/projects/rastro.png",
+      name: "Rastro: agente que explica comissões, com servidor MCP",
+      context: "Projeto pessoal · TypeScript, Next.js e IA",
+      summary:
+        "Quando um afiliado diz que a venda não contou, o Rastro lê o caminho da venda, mostra a prova e explica em minutos. Um motor de regras testado decide a causa; a IA só explica e, quando os dados não explicam, encaminha para uma pessoa.",
+      bullets: [
+        "As regras decidem, a IA explica: o Claude com tool use nunca escolhe o motivo, e sem chave a resposta vem só das regras",
+        "Quatro telas ligadas (creator, atendimento, tecnologia e gestão): o que acontece numa aparece nas outras",
+        "Servidor MCP com 5 ferramentas, usado de verdade pelo Claude Code",
+        "Arquitetura hexagonal com fronteiras verificadas no CI e decisões registradas em ADRs",
+      ],
+      impact: "6 causas mapeadas a partir de 12 reclamações públicas analisadas; 65 testes em Vitest e 11 de ponta a ponta com Playwright, no computador e no celular.",
+      stack: ["Next.js", "React", "TypeScript", "API do Claude", "MCP", "Zod", "Vitest", "Playwright"],
+      link: { href: "https://rastro-pearl.vercel.app", label: "Ver site no ar" },
+      repo: { href: "https://github.com/caiobento7/rastro", label: "Ver código" },
+    },
+    {
       slug: "agenda",
+      foraDoCurriculo: true,
       cover: "booking",
       name: "Agenda: SaaS de agendamento com Pix",
       context: "Projeto pessoal · Full stack",
@@ -480,11 +505,11 @@ const pt: Content = {
   ],
   skills: [
     { group: "Frontend", icon: "code", desc: "Interfaces responsivas e rápidas para produtos B2B em produção, do layout ao estado da aplicação.", items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Angular", "TailwindCSS"] },
-    { group: "Backend & APIs", icon: "server", desc: "APIs REST, webhooks e bancos relacionais, com regra de negócio e controle de acesso no servidor.", items: ["Java", "Spring Boot", "Node.js", "Python", "FastAPI", "REST APIs", "Webhooks", "RabbitMQ", "Supabase", "PostgreSQL", "SQL"] },
+    { group: "Backend & APIs", icon: "server", desc: "APIs REST, webhooks e bancos relacionais, com regra de negócio e controle de acesso no servidor.", items: ["Java 21", "Spring Boot", "Spring Data JPA", "Flyway", "Node.js", "Python", "FastAPI", "REST APIs", "Webhooks", "RabbitMQ", "Supabase", "PostgreSQL", "SQL"] },
     { group: "Testes", icon: "check", desc: "Testes unitários, de integração e de ponta a ponta rodando no CI, com banco e fila de verdade.", items: ["JUnit 5", "Testcontainers", "pytest", "Vitest", "Playwright"] },
-    { group: "Dados", icon: "database", desc: "Migrações em larga escala e ETL com validação de integridade do começo ao fim.", items: ["Migração em larga escala", "ETL com n8n", "PostgreSQL", "Apache Beam", "WooCommerce API"] },
+    { group: "Dados", icon: "database", desc: "Migrações em larga escala e ETL com validação de integridade do começo ao fim.", items: ["Migração em larga escala", "ETL com n8n", "PostgreSQL", "Apache Beam", "Power BI", "WooCommerce API"] },
     { group: "Ferramentas & Processo", icon: "git", desc: "Versionamento colaborativo, containers, deploy contínuo e sprints com Scrum no dia a dia do time.", items: ["Git", "GitHub", "GitHub Actions (CI)", "Docker", "Vercel", "Google Cloud (GCP)", "Scrum", "Metodologias ágeis"] },
-    { group: "Automação & IA", icon: "bot", desc: "Fluxos em n8n e agentes de IA que vendem, atendem e conectam sistemas sem trabalho manual.", items: ["n8n", "Agentes de IA conversacionais", "LLMs em fluxos de negócio", "RAG com pgvector", "API do Claude", "WhatsApp Business API"] },
+    { group: "Automação & IA", icon: "bot", desc: "Fluxos em n8n e agentes de IA que vendem, atendem e conectam sistemas sem trabalho manual.", items: ["n8n", "Agentes de IA conversacionais", "LLMs em fluxos de negócio", "RAG com busca híbrida", "Agentes com tool calling", "Model Context Protocol (MCP)", "API do Claude", "WhatsApp Business API"] },
     { group: "Automação web", icon: "globe", desc: "Scripts que navegam, extraem e preenchem páginas web de forma confiável.", items: ["Python", "Selenium", "Playwright", "requests"] },
     { group: "Infra & Suporte", icon: "support", desc: "Suporte remoto a usuários e configuração de máquinas e ambientes.", items: ["AnyDesk", "TeamViewer", "Máquinas virtuais", "Active Directory (noções)"] },
   ],
@@ -493,17 +518,36 @@ const pt: Content = {
     school: "Universidade do Estado do Rio de Janeiro (UERJ)",
     period: "2023 – 2027",
   },
+  certifications: [
+    {
+      issuer: "Blip Academy",
+      year: "2026",
+      items: [
+        "Plataforma Blip para Iniciantes",
+        "Envio de Mensagens Ativas",
+        "Experiência do Usuário (Technical Essentials)",
+        "Análise de Dados (Technical Essentials)",
+        "Blip Marketing: Manual de Estratégia Comercial",
+      ],
+    },
+    {
+      issuer: "Udemy",
+      year: "2026",
+      items: ["SQL para Análise de Dados: do Básico ao Avançado (12h)", "Power BI Completo: do Básico ao Avançado (10h)"],
+    },
+  ],
   languages: ["Português: nativo", "Inglês: intermediário (leitura técnica fluente)"],
   cv: {
     title: "Currículo | Caio Bento",
-    headline: "Desenvolvedor Full Stack | React, Next.js, TypeScript, Node.js | Java, Spring Boot | Python",
+    headline: "Desenvolvedor Full Stack | React, Next.js, TypeScript, Node.js | Java, Spring Boot | Python | IA generativa",
     summaryTitle: "Resumo profissional",
     summary:
-      "Sou desenvolvedor full stack e trabalho com aplicações web em produção usando React, Next.js, TypeScript, Node.js, Java (Spring Boot), Python e PostgreSQL. Na Adapt Edtech, desenvolvi funcionalidades do Adapt Liviu e do Liviu Hub, plataformas de educação usadas por instituições de ensino e áreas de T&D corporativo. Na Nexly Group, fui responsável por todo o front-end dos produtos B2B e por integrações via APIs REST e webhooks, como a primeira IA de vendas e suporte da Silva Nutrition e a migração de mais de 100 mil registros para o Supabase. Em projetos pessoais de código aberto, aplico testes automatizados, filas, idempotência e CI.",
+      "Sou desenvolvedor full stack e trabalho com aplicações web em produção usando React, Next.js, TypeScript, Node.js, Java (Spring Boot), Python e PostgreSQL. Na Adapt Edtech, desenvolvi funcionalidades do Adapt Liviu e do Liviu Hub, plataformas de educação usadas por instituições de ensino e áreas de T&D corporativo. Na Nexly Group, fui responsável por todo o front-end dos produtos B2B e por integrações via APIs REST e webhooks, como a primeira IA de vendas e suporte da Silva Nutrition e a migração de mais de 100 mil registros para o Supabase. Em projetos pessoais de código aberto, aplico testes automatizados, filas, idempotência, CI e IA generativa com RAG, tool calling e MCP.",
     skillsTitle: "Competências técnicas",
     experienceTitle: "Experiência profissional",
     educationTitle: "Formação acadêmica",
     projectsTitle: "Projetos pessoais (código aberto)",
+    certificationsTitle: "Cursos e certificações",
     languagesTitle: "Idiomas",
     print: "Baixar PDF",
     back: "Voltar ao portfólio",
@@ -579,6 +623,7 @@ const en: Content = {
     soon: "Repository and demo coming soon",
     carousel: { prev: "Previous project", next: "Next project", hint: "Swipe sideways to see more", goTo: "Go to project" },
     knowledge: "Skills",
+    certifications: "Courses and certificates",
     whatsappMsg: "Hi Caio! I found your portfolio and would like to talk.",
     backToTop: "Back to top",
     theme: "Toggle theme",
@@ -637,7 +682,27 @@ const en: Content = {
       link: { href: "https://adaptedtech.com.br", label: "Visit Adapt's site" },
     },
     {
+      slug: "rastro",
+      cover: "ticket",
+      image: "/projects/rastro.png",
+      name: "Rastro: an agent that explains commissions, with an MCP server",
+      context: "Personal project · TypeScript, Next.js and AI",
+      summary:
+        "When an affiliate says a sale didn't count, Rastro reads the sale's path, shows the evidence and explains it in minutes. A tested rules engine decides the cause; the AI only explains it and, when the data can't explain it, hands the case to a person.",
+      bullets: [
+        "Rules decide, AI explains: Claude with tool use never picks the reason, and without an API key the answer comes from the rules alone",
+        "Four connected screens (creator, support, engineering and management): what happens in one shows up in the others",
+        "MCP server with 5 tools, used for real by Claude Code",
+        "Hexagonal architecture with boundaries checked in CI and decisions recorded as ADRs",
+      ],
+      impact: "6 causes mapped from 12 public complaints analyzed; 65 Vitest tests and 11 end-to-end Playwright tests, on desktop and mobile.",
+      stack: ["Next.js", "React", "TypeScript", "Claude API", "MCP", "Zod", "Vitest", "Playwright"],
+      link: { href: "https://rastro-pearl.vercel.app", label: "See it live" },
+      repo: { href: "https://github.com/caiobento7/rastro", label: "View code" },
+    },
+    {
       slug: "agenda",
+      foraDoCurriculo: true,
       cover: "booking",
       name: "Agenda: booking SaaS with Pix payments",
       context: "Personal project · Full stack",
@@ -862,11 +927,11 @@ const en: Content = {
   ],
   skills: [
     { group: "Frontend", icon: "code", desc: "Fast, responsive interfaces for B2B products in production, from layout to application state.", items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Angular", "TailwindCSS"] },
-    { group: "Backend & APIs", icon: "server", desc: "REST APIs, webhooks and relational databases, with business rules and access control on the server.", items: ["Java", "Spring Boot", "Node.js", "Python", "FastAPI", "REST APIs", "Webhooks", "RabbitMQ", "Supabase", "PostgreSQL", "SQL"] },
+    { group: "Backend & APIs", icon: "server", desc: "REST APIs, webhooks and relational databases, with business rules and access control on the server.", items: ["Java 21", "Spring Boot", "Spring Data JPA", "Flyway", "Node.js", "Python", "FastAPI", "REST APIs", "Webhooks", "RabbitMQ", "Supabase", "PostgreSQL", "SQL"] },
     { group: "Testing", icon: "check", desc: "Unit, integration and end-to-end tests running in CI, against a real database and queue.", items: ["JUnit 5", "Testcontainers", "pytest", "Vitest", "Playwright"] },
-    { group: "Data", icon: "database", desc: "Large-scale migrations and ETL with integrity checks from start to finish.", items: ["Large-scale migration", "ETL with n8n", "PostgreSQL", "Apache Beam", "WooCommerce API"] },
+    { group: "Data", icon: "database", desc: "Large-scale migrations and ETL with integrity checks from start to finish.", items: ["Large-scale migration", "ETL with n8n", "PostgreSQL", "Apache Beam", "Power BI", "WooCommerce API"] },
     { group: "Tooling & Process", icon: "git", desc: "Collaborative version control, containers, continuous deployment and Scrum sprints in the team's daily work.", items: ["Git", "GitHub", "GitHub Actions (CI)", "Docker", "Vercel", "Google Cloud (GCP)", "Scrum", "Agile"] },
-    { group: "Automation & AI", icon: "bot", desc: "n8n workflows and AI agents that sell, support customers and connect systems with no manual work.", items: ["n8n", "Conversational AI agents", "LLMs in business workflows", "RAG with pgvector", "Claude API", "WhatsApp Business API"] },
+    { group: "Automation & AI", icon: "bot", desc: "n8n workflows and AI agents that sell, support customers and connect systems with no manual work.", items: ["n8n", "Conversational AI agents", "LLMs in business workflows", "RAG with hybrid search", "Tool-calling agents", "Model Context Protocol (MCP)", "Claude API", "WhatsApp Business API"] },
     { group: "Web automation", icon: "globe", desc: "Scripts that browse, extract and fill in web pages reliably.", items: ["Python", "Selenium", "Playwright", "requests"] },
     { group: "Infra & Support", icon: "support", desc: "Remote user support and setup of machines and environments.", items: ["AnyDesk", "TeamViewer", "Virtual machines", "Active Directory (basics)"] },
   ],
@@ -875,17 +940,36 @@ const en: Content = {
     school: "Rio de Janeiro State University (UERJ)",
     period: "2023 – 2027",
   },
+  certifications: [
+    {
+      issuer: "Blip Academy",
+      year: "2026",
+      items: [
+        "Blip Platform for Beginners",
+        "Sending Active Messages",
+        "User Experience (Technical Essentials)",
+        "Data Analysis (Technical Essentials)",
+        "Blip Marketing: Sales Strategy Handbook",
+      ],
+    },
+    {
+      issuer: "Udemy",
+      year: "2026",
+      items: ["SQL for Data Analysis: Beginner to Advanced (12h)", "Complete Power BI: Beginner to Advanced (10h)"],
+    },
+  ],
   languages: ["Portuguese: native", "English: intermediate (fluent technical reading)"],
   cv: {
     title: "Résumé | Caio Bento",
-    headline: "Full Stack Developer | React, Next.js, TypeScript, Node.js | Java, Spring Boot | Python",
+    headline: "Full Stack Developer | React, Next.js, TypeScript, Node.js | Java, Spring Boot | Python | Generative AI",
     summaryTitle: "Summary",
     summary:
-      "Full Stack Developer experienced in building web applications end to end with React, Next.js, TypeScript and Node.js, always on systems running in production. At Adapt Edtech, built interfaces and features for Adapt Liviu and Liviu Hub, education platforms used by schools and corporate L&D teams. At Nexly Group, owned every frontend interface in the company's B2B products and built integrations through REST APIs and webhooks, such as Silva Nutrition's first sales and support AI and the migration of 100k+ records to Supabase. Experienced in wiring frontends to APIs, relational databases (PostgreSQL and Supabase), dashboards and collaborative Git workflows.",
+      "Full Stack Developer experienced in building web applications end to end with React, Next.js, TypeScript and Node.js, always on systems running in production. At Adapt Edtech, built interfaces and features for Adapt Liviu and Liviu Hub, education platforms used by schools and corporate L&D teams. At Nexly Group, owned every frontend interface in the company's B2B products and built integrations through REST APIs and webhooks, such as Silva Nutrition's first sales and support AI and the migration of 100k+ records to Supabase. Experienced in wiring frontends to APIs, relational databases (PostgreSQL and Supabase), dashboards and collaborative Git workflows. In open source personal projects, applies automated tests, queues, idempotency, CI and generative AI with RAG, tool calling and MCP.",
     skillsTitle: "Technical skills",
     experienceTitle: "Professional experience",
     educationTitle: "Education",
     projectsTitle: "Personal projects (open source)",
+    certificationsTitle: "Courses and certifications",
     languagesTitle: "Languages",
     print: "Download PDF",
     back: "Back to portfolio",

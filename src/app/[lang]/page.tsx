@@ -386,6 +386,29 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 </div>
               ))}
             </div>
+
+            <h3 data-reveal className="mb-8 mt-20 text-center text-2xl font-bold text-fg">
+              {t.sections.certifications}
+            </h3>
+            <div className="grid gap-8 sm:grid-cols-2">
+              {t.certifications.map((c, i) => (
+                <div
+                  key={c.issuer}
+                  data-reveal
+                  style={{ ["--delay" as string]: `${i * 100}ms` }}
+                  className="rounded-md bg-card p-7 shadow-card transition duration-300 hover:bg-hover"
+                >
+                  <p className="text-lg font-bold text-fg">
+                    {c.issuer} <span className="text-sm font-normal text-subtle">· {c.year}</span>
+                  </p>
+                  <ul className="mt-3 space-y-1.5 text-[0.97rem] leading-relaxed text-muted">
+                    {c.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 

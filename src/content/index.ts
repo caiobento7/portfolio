@@ -523,6 +523,7 @@ const pt: Content = {
       issuer: "Blip Academy",
       year: "2026",
       items: [
+        "Arquitetura de Software (10h)",
         "Plataforma Blip para Iniciantes",
         "Envio de Mensagens Ativas",
         "Experiência do Usuário (Technical Essentials)",
@@ -945,6 +946,7 @@ const en: Content = {
       issuer: "Blip Academy",
       year: "2026",
       items: [
+        "Software Architecture (10h)",
         "Blip Platform for Beginners",
         "Sending Active Messages",
         "User Experience (Technical Essentials)",

@@ -523,7 +523,6 @@ const pt: Content = {
       issuer: "Blip Academy",
       year: "2026",
       items: [
-        "Arquitetura de Software (10h)",
         "Plataforma Blip para Iniciantes",
         "Envio de Mensagens Ativas",
         "Experiência do Usuário (Technical Essentials)",
@@ -534,7 +533,7 @@ const pt: Content = {
     {
       issuer: "Udemy",
       year: "2026",
-      items: ["SQL para Análise de Dados: do Básico ao Avançado (12h)", "Power BI Completo: do Básico ao Avançado (10h)"],
+      items: ["Arquitetura de Software (10h)", "SQL para Análise de Dados: do Básico ao Avançado (12h)", "Power BI Completo: do Básico ao Avançado (10h)"],
     },
   ],
   languages: ["Português: nativo", "Inglês: intermediário (leitura técnica fluente)"],
@@ -946,7 +945,6 @@ const en: Content = {
       issuer: "Blip Academy",
       year: "2026",
       items: [
-        "Software Architecture (10h)",
         "Blip Platform for Beginners",
         "Sending Active Messages",
         "User Experience (Technical Essentials)",
@@ -957,7 +955,7 @@ const en: Content = {
     {
       issuer: "Udemy",
       year: "2026",
-      items: ["SQL for Data Analysis: Beginner to Advanced (12h)", "Complete Power BI: Beginner to Advanced (10h)"],
+      items: ["Software Architecture (10h)", "SQL for Data Analysis: Beginner to Advanced (12h)", "Complete Power BI: Beginner to Advanced (10h)"],
     },
   ],
   languages: ["Portuguese: native", "English: intermediate (fluent technical reading)"],
